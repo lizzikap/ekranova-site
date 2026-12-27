@@ -100,7 +100,7 @@ function render(keepScroll) {
   if (page.after) page.after(r.q);
   if (SITE) $$('a[href^="#"]').forEach(function (x) { var h = x.getAttribute('href'); if (h.length > 1 && !x.hasAttribute('data-privacy') && !x.hasAttribute('data-cookies')) x.setAttribute('href', hashToPath(h)); });
   fitTex(document);
-  document.title = I18N[lang]['seo.' + (r.path || 'home') + '.t'] || ('EKRANOVA · ' + t((NAV.filter(function (n) { return n[0] === r.path; })[0] || NAV[0])[1]));
+  document.title = I18N[lang]['seo.' + (r.path || 'home') + '.t'] || ('Pikselownia · ' + t((NAV.filter(function (n) { return n[0] === r.path; })[0] || NAV[0])[1]));
   if (!keepScroll && cur !== r.path + JSON.stringify(r.q)) window.scrollTo(0, 0);
   cur = r.path + JSON.stringify(r.q);
   $('#drawer').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
@@ -170,7 +170,7 @@ function orderStrip() {
     '</div><div class="row"><a class="btn pri" href="#konfigurator">' + t('cta.design') + '</a><button class="btn" data-form="consult">' + t('cta.consult') + '</button><button class="btn" data-form="have">' + t('cta.have') + '</button></div></div></section>';
 }
 function footer() {
-  return '<div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:8px"><span class="logo"><span class="logoimg" role="img" aria-label="EKRANOVA"></span></span><span>RALT Sp. z o.o. · NIP 5252997047 · ul. Marcina Kasprzaka 31/119, 01-234 Warszawa</span><span><a href="mailto:ekranova.eu@gmail.com">ekranova.eu@gmail.com</a></span></div>' +
+  return '<div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:8px"><span class="logo"><span class="logoimg" role="img" aria-label="Pikselownia"></span></span><span>RALT Sp. z o.o. · NIP 5252997047 · ul. Marcina Kasprzaka 31/119, 01-234 Warszawa</span><span><a href="mailto:kontakt@pikselownia.eu">kontakt@pikselownia.eu</a></span></div>' +
     '<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">' + NAV.slice(1).map(function (n) { return '<a href="' + link(n[0]) + '">' + t(n[1]) + '</a>'; }).join('') + '<a href="' + link('polityka') + '">' + t('f.privacy') + '</a>' + (TRON ? '<a href="#" data-cookies>' + t('ck.settings') + '</a>' : '') + (SITE ? '' : '<a href="#zgloszenia">Zgłoszenia (prototyp)</a>') + '</div></div>';
 }
 
@@ -356,7 +356,7 @@ function policyHtml() { return (lang !== 'pl' ? '<p class="note">' + t('pol.note
 PAGES['polityka'] = { html: function () { return '<section class="sec" style="border:0"><div class="wrap policy" style="max-width:820px">' + policyHtml() + '</div></section>'; } };
 PAGES['kontakt'] = {
   html: function () {
-    return '<section class="sec" style="border:0"><div class="wrap" style="display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))"><div style="display:flex;flex-direction:column;gap:16px"><h1 style="font-size:clamp(40px,5vw,64px)">' + t('about.title') + '</h1><p style="font-size:20px">' + t('about.lead') + '</p><h2 style="margin-top:16px">' + t('contact.title') + '</h2><p class="muted" style="font-size:18px">' + t('contact.lead') + '</p><p class="mono" style="line-height:2"><a href="mailto:ekranova.eu@gmail.com">ekranova.eu@gmail.com</a><br>ul. Marcina Kasprzaka 31/119<br>01-234 Warszawa<br>RALT Sp. z o.o. · NIP 5252997047</p><div class="row"><button class="btn" data-form="consult">' + t('cta.consult') + '</button><button class="btn" data-form="survey">' + t('cta.survey') + '</button><button class="btn" data-form="have">' + t('cta.have') + '</button></div></div><div class="card" id="inlineForm"></div></div></section>';
+    return '<section class="sec" style="border:0"><div class="wrap" style="display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))"><div style="display:flex;flex-direction:column;gap:16px"><h1 style="font-size:clamp(40px,5vw,64px)">' + t('about.title') + '</h1><p style="font-size:20px">' + t('about.lead') + '</p><h2 style="margin-top:16px">' + t('contact.title') + '</h2><p class="muted" style="font-size:18px">' + t('contact.lead') + '</p><p class="mono" style="line-height:2"><a href="mailto:kontakt@pikselownia.eu">kontakt@pikselownia.eu</a><br>ul. Marcina Kasprzaka 31/119<br>01-234 Warszawa<br>RALT Sp. z o.o. · NIP 5252997047</p><div class="row"><button class="btn" data-form="consult">' + t('cta.consult') + '</button><button class="btn" data-form="survey">' + t('cta.survey') + '</button><button class="btn" data-form="have">' + t('cta.have') + '</button></div></div><div class="card" id="inlineForm"></div></div></section>';
   },
   after: function () { $('#inlineForm').innerHTML = formHtml('contact', {}); bindForm($('#inlineForm'), 'contact', {}); }
 };
@@ -523,7 +523,7 @@ function currentH() {
 
 PAGES['konfigurator'] = {
   html: function () {
-    return '<h1 class="sr">' + esc(t('seo.konfigurator.t').replace(' · EKRANOVA', '')) + '</h1><div class="cfg"><div class="stagebox"><div class="stagewrap" id="swrap"><div class="stage" id="stage"></div></div>' +
+    return '<h1 class="sr">' + esc(t('seo.konfigurator.t').replace(' · Pikselownia', '')) + '</h1><div class="cfg"><div class="stagebox"><div class="stagewrap" id="swrap"><div class="stage" id="stage"></div></div>' +
       '</div>' +
       '<aside class="panel"><div class="steps" id="stepsNav"></div><div class="pbody" id="pbody"></div><div class="pfoot" id="pfoot"></div></aside></div>';
   },
@@ -918,10 +918,10 @@ function quoteSheet(visUrl, no, date) {
   var tbl = function (r) { return '<table style="width:100%;border-collapse:collapse;font-size:13px">' + r.map(function (x) { return '<tr><td style="border-bottom:1px solid #ddd;padding:6px 4px">' + esc(x[0]) + '</td><td style="border-bottom:1px solid #ddd;padding:6px 4px;text-align:right;white-space:nowrap">' + esc(x[1]) + '</td></tr>'; }).join('') + '</table>'; };
   var d = document.createElement('div');
   d.setAttribute('style', 'position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111;padding:44px 48px;font-family:"Inter Tight",Inter,Arial,sans-serif;font-size:13px;line-height:1.45');
-  d.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline"><strong style="letter-spacing:.14em">EKRANOVA</strong><span style="font-size:12px">' + t('pdf.no') + ': ' + no + ' · ' + t('pdf.date') + ': ' + date + '</span></div><h1 style="font-size:28px;margin:14px 0 12px;letter-spacing:-.02em">' + t('pdf.title') + '</h1>' +
+  d.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline"><strong style="letter-spacing:.14em">Pikselownia</strong><span style="font-size:12px">' + t('pdf.no') + ': ' + no + ' · ' + t('pdf.date') + ': ' + date + '</span></div><h1 style="font-size:28px;margin:14px 0 12px;letter-spacing:-.02em">' + t('pdf.title') + '</h1>' +
     (visUrl ? '<img src="' + visUrl + '" style="width:100%;display:block">' : '') + '<h3 style="margin:18px 0 6px">' + t('pdf.params') + '</h3>' + tbl(rows) + '<h3 style="margin:18px 0 6px">' + t('pdf.cost') + '</h3>' + tbl(cost) +
     '<h3 style="margin:18px 0 6px">' + t('sum.includes') + '</h3><p>' + ['screen', 'controller', 'psu', 'cables', 'frame', 'delivery', 'install', 'config', 'training'].map(function (k) { return esc(t('inc.' + k, { c: Q.controller ? t('ctrl.' + Q.controller) : '-' })); }).join(' · ') + '</p>' +
-    (indiv.length ? '<h3 style="margin:18px 0 6px">' + t('sum.individual') + '</h3><p>' + indiv.map(esc).join(' · ') + '</p>' : '') + '<p style="margin-top:16px"><strong>' + t('sum.disclaimer') + '</strong></p><p style="font-size:11px;color:#555">' + t('pdf.contact') + ': ekranova.eu@gmail.com · RALT Sp. z o.o., NIP 5252997047</p>';
+    (indiv.length ? '<h3 style="margin:18px 0 6px">' + t('sum.individual') + '</h3><p>' + indiv.map(esc).join(' · ') + '</p>' : '') + '<p style="margin-top:16px"><strong>' + t('sum.disclaimer') + '</strong></p><p style="font-size:11px;color:#555">' + t('pdf.contact') + ': kontakt@pikselownia.eu · RALT Sp. z o.o., NIP 5252997047</p>';
   return d;
 }
 var DL = null, DB = null, CACHE_LEADS = null, LEADS_FETCHED = false;

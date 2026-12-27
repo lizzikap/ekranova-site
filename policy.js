@@ -4,8 +4,8 @@ window.POLICY_PL = [
 '<p class="dim">Data aktualizacji: 23.12.2026</p>',
 
 '<h2>1. Administrator danych</h2>',
-'<p>Administratorem Twoich danych osobowych jest RALT Sp. z o.o., ul. Marcina Kasprzaka 31/119, 01-234 Warszawa, NIP 5252997047 (dalej: „Administrator”, „my”). Serwis działa pod marką EKRANOVA.</p>',
-'<p>W sprawach dotyczących danych osobowych napisz do nas: <a href="mailto:ekranova.eu@gmail.com">ekranova.eu@gmail.com</a>.</p>',
+'<p>Administratorem Twoich danych osobowych jest RALT Sp. z o.o., ul. Marcina Kasprzaka 31/119, 01-234 Warszawa, NIP 5252997047 (dalej: „Administrator”, „my”). Serwis działa pod marką Pikselownia.</p>',
+'<p>W sprawach dotyczących danych osobowych napisz do nas: <a href="mailto:kontakt@pikselownia.eu">kontakt@pikselownia.eu</a>.</p>',
 
 '<h2>2. Jakie dane zbieramy</h2>',
 '<p>Przetwarzamy tylko dane, które sam nam przekażesz w formularzach: imię i nazwisko, nazwę firmy lub NIP, adres e-mail, numer telefonu, miasto, treść wiadomości, załączone zdjęcia oraz parametry projektu z konfiguratora (rozmiar ekranu, model, orientacyjna cena).</p>',

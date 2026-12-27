@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /*.html$
 
-Sitemap: https://ekranova.eu/sitemap.xml
+Sitemap: https://pikselownia.eu/sitemap.xml
