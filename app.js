@@ -57,7 +57,7 @@ var IND = [
 var OBJ = ['restaurant', 'hotel', 'mall', 'car', 'club', 'cinema', 'studio', 'office', 'agency', 'events', 'private', 'other'];
 var NAV = [['', 'nav.home'], ['ekrany', 'nav.screens'], ['konfigurator', 'nav.config'], ['montaz', 'nav.install'], ['serwis', 'nav.service'], ['kontakt', 'nav.contact']];
 function link(path, q, lg) {
-  if (SITE) { var u = '/' + (lg || lang) + (SLUG[path || ''] ? '/' + SLUG[path || ''] : ''), qs = []; if (q) for (var k in q) qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(q[k])); return u + (qs.length ? '?' + qs.join('&') : ''); }
+  if (SITE) { var L0 = lg || lang, sl = SLUG[path || ''] || '', u = L0 === 'pl' ? '/' + sl : '/' + L0 + (sl ? '/' + sl : ''), qs = []; if (q) for (var k in q) qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(q[k])); return u + (qs.length ? '?' + qs.join('&') : ''); }
   var s = '#' + (path || 'start'); if (q) for (var k2 in q) s += '--' + k2 + '--' + q[k2]; return s;
 }
 function hashToPath(h) { var r = parseHashStr(h); return link(r.path, Object.keys(r.q).length ? r.q : null); }
@@ -65,7 +65,7 @@ function hashToPath(h) { var r = parseHashStr(h); return link(r.path, Object.key
 /* ---------- router ---------- */
 function parseHash() {
   if (SITE) {
-    var segs = location.pathname.split('/').filter(Boolean), p = UNSLUG[segs[1] || ''] , q0 = {};
+    var segs = location.pathname.split('/').filter(Boolean), p = UNSLUG[(LOC[segs[0]] ? segs[1] : segs[0]) || ''], q0 = {};
     if (p === undefined) p = '';
     location.search.replace(/^\?/, '').split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('='); q0[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = decodeURIComponent(i < 0 ? '' : kv.slice(i + 1)); });
     return { path: p, q: q0 };
