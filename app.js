@@ -574,7 +574,7 @@ function setContent() {
     CFG.contentKey = key; stopVideo();
     var c = S.content, h = '';
     if (c === 'nature' || c === 'ad') h = '<div id="texc" style="position:absolute;inset:0"></div>';
-    else if (c === 'abstract') h = '<img src="img/cfg-abstract.jpg" alt="">';
+    else if (c === 'abstract') h = '<img src="' + '/cfg-abstract.jpg' + '" alt="">';
     else if (c === 'photo' && MEDIA.img) h = '<img src="' + MEDIA.img + '" alt="">';
     else if (c === 'video' && MEDIA.video) h = '<video src="' + MEDIA.video + '" autoplay muted loop playsinline></video>';
     else if (c === 'logo' && MEDIA.logo) h = '<img class="logo" src="' + MEDIA.logo + '" alt="" style="background:#0B0B0C">';
